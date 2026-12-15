@@ -34,7 +34,8 @@ const layout = (body) => `
       </style>
     </head>
     <body>
-      <h1>Daily Sales Register</h1>
+            <h1>Daily Sales Register</h1>
+      <p><a href="https://disbursements-five.vercel.app/" style="color: yellow">Cash Disbursements Journal</a></p>
       ${body}
     </body>
   </html>
@@ -43,7 +44,7 @@ const layout = (body) => `
 // main page route: you will edit this line often
 // READ: one page with the form and every row
 app.get('/', async (c) => {
-    const rows = await sql`SELECT to_char(sale_date, 'YYYY-MM-DD') AS sale_date,
+  const rows = await sql`SELECT to_char(sale_date, 'YYYY-MM-DD') AS sale_date,
                          amount FROM sales ORDER BY sale_date DESC`
   const trs = rows.map(r => `
     <tr>
